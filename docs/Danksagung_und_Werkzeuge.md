@@ -49,3 +49,5 @@ Mitgearbeitet hat weiter Claude Code von Anthropic mit dem Modell Claude Opus 5.
 - die Literatur- und Zitationsprüfung.
 
 Aaron hat jede Studie freigegeben, einzeln oder als Rahmen für Folgestudien. Alle Präregistrierungen wurden vor dem Lauf per SHA-256 eingefroren und sind unverändert im Repo.
+
+Für v0.4.1 wurden 240 Zahlen aus v0.4 gesondert nachgeprüft, ebenfalls mit Claude: mit dem Modell Claude Opus 5.6, in einer eigenen Sitzung, die nur Kopien der Daten sah. Jede Korrektur wurde vor der Übernahme in der Hauptsitzung (Claude Opus 5.5) selbst nachgerechnet.

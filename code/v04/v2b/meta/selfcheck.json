@@ -1,0 +1,69 @@
+{
+ "bp_vorwaerts_gleich": true,
+ "bp_grad_max_abw": 6.661338147750939e-16,
+ "bp_grad_ok": true,
+ "bp_moment_E": 0.0002483040901259942,
+ "bp_moment_E2": 0.9992370721050592,
+ "bp_bereich": [
+  -2.288945198059082,
+  2.9999442100524902
+ ],
+ "bp_wie_v04": true,
+ "falten_abw": 0.0003370344638824463,
+ "falten_ok": true,
+ "quantpunkte": true,
+ "parameter": 11173962,
+ "param_ok": true,
+ "augment_form": true,
+ "lr_plan": [
+  0.01,
+  0.1,
+  0.1,
+  0.05,
+  3e-05
+ ],
+ "lr_ok": true,
+ "n_tune": 24,
+ "n_confirm": 32,
+ "seeds_disjunkt": true,
+ "ids_eindeutig": true,
+ "daten": [
+  45000,
+  5000,
+  10000
+ ],
+ "c101": [
+  2000,
+  200
+ ],
+ "cc_vorhanden": true,
+ "kurz_bprecap": {
+  "status": "ok",
+  "val_err_end": 0.8222,
+  "fold_abw": 0.0008258819580078125,
+  "test_err_fp32": 0.8171,
+  "test_err_w8a8": 0.8177,
+  "test_err_w8a4a_best": 0.8168,
+  "w8a4a_best_cal": "p999",
+  "c101_err_fp32": 0.844,
+  "sec": 50
+ },
+ "kurz_relu6": {
+  "status": "ok",
+  "val_err_end": 0.8744,
+  "fold_abw": 7.236003875732422e-05,
+  "test_err_fp32": 0.8679,
+  "test_err_w8a8": 0.8676,
+  "test_err_w8a4a_best": 0.8672,
+  "w8a4a_best_cal": "p99999",
+  "c101_err_fp32": 0.8785,
+  "sec": 15
+ },
+ "kurz_ok": true,
+ "ok": true
+}
+
+--- stderr ---
+C:\precap\v2b\v2b_run.py:206: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:821.)
+  o['fold_abw'] = float((m(norm(torch.from_numpy(xte[:500]).to(DEV))) - f(norm(torch.from_numpy(xte[:500]).to(DEV)))).abs().max())

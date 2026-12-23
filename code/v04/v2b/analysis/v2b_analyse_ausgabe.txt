@@ -1,0 +1,296 @@
+/Users/aaronschmitt/PyCharmMiscProject/.venv/lib/python3.9/site-packages/scipy/stats/_wilcoxon.py:199: UserWarning: Exact p-value calculation does not work if there are zeros. Switching to normal approximation.
+  temp = _wilcoxon_iv(x, y, zero_method, correction, alternative, method, axis)
+/Users/aaronschmitt/PyCharmMiscProject/.venv/lib/python3.9/site-packages/scipy/stats/_wilcoxon.py:199: UserWarning: Sample size too small for normal approximation.
+  temp = _wilcoxon_iv(x, y, zero_method, correction, alternative, method, axis)
+{
+ "integritaet": {
+  "zeilen": 32,
+  "soll": 32,
+  "run_id_eindeutig": true,
+  "ok": 32,
+  "fehlend_oder_ausfall": [],
+  "fremde_zeilen": [],
+  "epochen_wie_vorab": true,
+  "lr_wie_auswahl": true,
+  "falten_max_abw": 0.0050220489501953125,
+  "vollstaendig": true
+ },
+ "auswahl": {
+  "bprecap": 0.2,
+  "bprecap_val": {
+   "0.05": 0.1132,
+   "0.1": 0.10819999999999999,
+   "0.2": 0.1031
+  },
+  "relu6": 0.1,
+  "relu6_val": {
+   "0.05": 0.0737,
+   "0.1": 0.0645,
+   "0.2": 0.06520000000000001
+  },
+  "relu": 0.2,
+  "relu_val": {
+   "0.05": 0.0726,
+   "0.1": 0.0676,
+   "0.2": 0.06409999999999999
+  },
+  "gelu": 0.2,
+  "gelu_val": {
+   "0.05": 0.06820000000000001,
+   "0.1": 0.06570000000000001,
+   "0.2": 0.061200000000000004
+  }
+ },
+ "primaer": {
+  "delta_pp": [
+   4.39,
+   4.17,
+   3.73,
+   4.63,
+   4.03,
+   3.64,
+   3.93,
+   3.98
+  ],
+  "median_delta_pp": 4.005,
+  "siege_bprecap": 0,
+  "niederlagen_bprecap": 8,
+  "p_einseitig": 1.0,
+  "p_zweiseitig": 0.0078125,
+  "urteil": "ReLU6 besser bei 4 Bit",
+  "mindestens_1pp": false
+ },
+ "S1_relu_w8a4": {
+  "median_delta_pp": 4.19,
+  "siege_bprecap": 0,
+  "p_zweiseitig": 0.0078125,
+  "urteil": "ReLU besser bei 4 Bit"
+ },
+ "S2_gelu_w8a4": {
+  "median_delta_pp": 1.465,
+  "siege_bprecap": 2,
+  "p_zweiseitig": 0.0390625,
+  "urteil": "GELU besser bei 4 Bit"
+ },
+ "S3_relu6_fp32": {
+  "median_delta_pp": 3.975,
+  "siege_bprecap": 0,
+  "p_zweiseitig": 0.0078125,
+  "urteil": "ReLU6 besser in fp32",
+  "kostet_mehr_als_0_5pp": true
+ },
+ "S4_cifar10c_w8a4": {
+  "median_delta_pp": 5.756,
+  "siege_bprecap": 0,
+  "p_zweiseitig": 0.0078125,
+  "urteil": "ReLU6 besser auf CIFAR-10-C bei 4 Bit"
+ },
+ "S5_cifar101_w8a4": {
+  "median_delta_pp": 5.175,
+  "siege_bprecap": 0,
+  "p_zweiseitig": 0.0078125,
+  "urteil": "ReLU6 besser auf CIFAR-10.1 bei 4 Bit"
+ },
+ "S6_preis": {
+  "median_delta_pp": 0.005,
+  "siege_bprecap": 3,
+  "p_zweiseitig": 0.39802471950693774,
+  "urteil": "kein Unterschied gezeigt"
+ },
+ "median_absolut_pp": {
+  "bprecap_w8a4": 11.54,
+  "bprecap_fp32": 11.21,
+  "bprecap_w8a8": 11.18,
+  "bprecap_cc_w8a4": 34.74,
+  "bprecap_cc_fp32": 34.59,
+  "bprecap_c101_w8a4": 20.6,
+  "bprecap_c101_fp32": 20.27,
+  "relu6_w8a4": 7.46,
+  "relu6_fp32": 7.29,
+  "relu6_w8a8": 7.25,
+  "relu6_cc_w8a4": 28.77,
+  "relu6_cc_fp32": 28.47,
+  "relu6_c101_w8a4": 15.38,
+  "relu6_c101_fp32": 14.9,
+  "relu_w8a4": 7.36,
+  "relu_fp32": 6.96,
+  "relu_w8a8": 7.01,
+  "relu_cc_w8a4": 28.64,
+  "relu_cc_fp32": 28.8,
+  "relu_c101_w8a4": 14.9,
+  "relu_c101_fp32": 14.47,
+  "gelu_w8a4": 9.98,
+  "gelu_fp32": 6.58,
+  "gelu_w8a8": 6.65,
+  "gelu_cc_w8a4": 34.46,
+  "gelu_cc_fp32": 28.59,
+  "gelu_c101_w8a4": 18.9,
+  "gelu_c101_fp32": 13.9
+ },
+ "preis_median_pp": {
+  "bprecap": 0.25,
+  "relu6": 0.19,
+  "relu": 0.35,
+  "gelu": 3.41
+ },
+ "beste_kalibrierung": {
+  "bprecap": [
+   "mse4",
+   "mse4",
+   "mse4",
+   "p999",
+   "p999",
+   "p999",
+   "p999",
+   "p99999"
+  ],
+  "relu6": [
+   "max",
+   "mse4",
+   "mse4",
+   "p999",
+   "p9999",
+   "p9999",
+   "p99999",
+   "p99999"
+  ],
+  "relu": [
+   "mse4",
+   "p999",
+   "p999",
+   "p9999",
+   "p9999",
+   "p9999",
+   "p9999",
+   "p9999"
+  ],
+  "gelu": [
+   "p999",
+   "p999",
+   "p999",
+   "p999",
+   "p999",
+   "p999",
+   "p999",
+   "p999"
+  ]
+ },
+ "cc_fp32_gegen_relu6": {
+  "median_delta_pp": 5.873
+ },
+ "c101_fp32_gegen_relu6": {
+  "median_delta_pp": 5.325
+ },
+ "bereich": {
+  "bprecap": {
+   "act_lo_max_median": -2.286,
+   "act_hi_max_median": 3.0,
+   "act_absmax_max": 3.0
+  },
+  "relu6": {
+   "act_lo_max_median": 0.0,
+   "act_hi_max_median": 6.0,
+   "act_absmax_max": 6.0
+  },
+  "relu": {
+   "act_lo_max_median": 0.0,
+   "act_hi_max_median": 14.084,
+   "act_absmax_max": 26.902
+  },
+  "gelu": {
+   "act_lo_max_median": -0.17,
+   "act_hi_max_median": 14.464,
+   "act_absmax_max": 27.034
+  }
+ },
+ "tabelle": [
+  {
+   "seed": 42910,
+   "bprecap_fp32": 11.31,
+   "bprecap_w8a4": 11.6,
+   "relu6_fp32": 7.13,
+   "relu6_w8a4": 7.21,
+   "relu_fp32": 7.12,
+   "relu_w8a4": 7.38,
+   "gelu_fp32": 6.57,
+   "gelu_w8a4": 10.23
+  },
+  {
+   "seed": 42911,
+   "bprecap_fp32": 11.1,
+   "bprecap_w8a4": 11.57,
+   "relu6_fp32": 7.28,
+   "relu6_w8a4": 7.4,
+   "relu_fp32": 6.97,
+   "relu_w8a4": 7.26,
+   "gelu_fp32": 6.42,
+   "gelu_w8a4": 10.78
+  },
+  {
+   "seed": 42912,
+   "bprecap_fp32": 11.08,
+   "bprecap_w8a4": 11.3,
+   "relu6_fp32": 7.34,
+   "relu6_w8a4": 7.57,
+   "relu_fp32": 6.95,
+   "relu_w8a4": 7.14,
+   "gelu_fp32": 6.58,
+   "gelu_w8a4": 9.74
+  },
+  {
+   "seed": 42913,
+   "bprecap_fp32": 11.83,
+   "bprecap_w8a4": 11.86,
+   "relu6_fp32": 6.93,
+   "relu6_w8a4": 7.23,
+   "relu_fp32": 6.92,
+   "relu_w8a4": 7.34,
+   "gelu_fp32": 6.59,
+   "gelu_w8a4": 8.98
+  },
+  {
+   "seed": 42914,
+   "bprecap_fp32": 11.56,
+   "bprecap_w8a4": 11.73,
+   "relu6_fp32": 7.54,
+   "relu6_w8a4": 7.7,
+   "relu_fp32": 6.88,
+   "relu_w8a4": 7.1,
+   "gelu_fp32": 6.43,
+   "gelu_w8a4": 11.97
+  },
+  {
+   "seed": 42915,
+   "bprecap_fp32": 10.98,
+   "bprecap_w8a4": 11.44,
+   "relu6_fp32": 7.66,
+   "relu6_w8a4": 7.8,
+   "relu_fp32": 7.04,
+   "relu_w8a4": 7.52,
+   "gelu_fp32": 6.81,
+   "gelu_w8a4": 9.12
+  },
+  {
+   "seed": 42916,
+   "bprecap_fp32": 11.05,
+   "bprecap_w8a4": 11.33,
+   "relu6_fp32": 7.12,
+   "relu6_w8a4": 7.4,
+   "relu_fp32": 6.86,
+   "relu_w8a4": 7.41,
+   "gelu_fp32": 6.67,
+   "gelu_w8a4": 11.68
+  },
+  {
+   "seed": 42917,
+   "bprecap_fp32": 11.43,
+   "bprecap_w8a4": 11.5,
+   "relu6_fp32": 7.3,
+   "relu6_w8a4": 7.52,
+   "relu_fp32": 7.05,
+   "relu_w8a4": 7.45,
+   "gelu_fp32": 6.75,
+   "gelu_w8a4": 9.55
+  }
+ ]
+}

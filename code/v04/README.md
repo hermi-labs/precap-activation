@@ -2,6 +2,8 @@
 
 Zehn präregistrierte Studien zum Preprint v0.4 ([`paper/PreCap_paper_v0.4.pdf`](../../paper/PreCap_paper_v0.4.pdf)) an einfachen CNNs ohne Normierung und ohne Residuen auf CIFAR-10, dazu eine präregistrierte Wiederholung des Hauptvergleichs mit PyTorch/CUDA (C7). Dazu kommen eine beschreibende Nachmessung (V2e-kal) und eine Studie, die vor dem ersten Training abgebrochen wurde (V2g). Alle Studien außer C7 liefen mit Apple MLX auf einem MacBook Pro M1 Pro, C7 auf einer NVIDIA RTX 4070 (Windows, PyTorch 2.14.1, CUDA 12.6). Jede Studie ändert genau eine Sache gegenüber ihrer Vorgängerin.
 
+Seit v0.4.1 ist außerdem V2b enthalten: eine spätere präregistrierte Studie an ResNet-18 mit BatchNorm und Residuen, ebenfalls auf der RTX 4070. Sie ist nicht Teil des Preprints und hat ein negatives Ergebnis: ReLU6 ist dort klar besser als BPreCap.
+
 | Ordner | Frage | Abschnitt im Preprint | Bericht |
 |---|---|---|---|
 | `v2a1/` | BPreCap gegen SELU, L = 32, einfaches Training (Adam, konstante LR) | 5.1 | `v2a1/V2a1_Auswertung.md` |
@@ -17,6 +19,7 @@ Zehn präregistrierte Studien zum Preprint v0.4 ([`paper/PreCap_paper_v0.4.pdf`]
 | `v2gb/` | kritische tanh am fast linearen Punkt der kritischen Linie (Neustart von V2g mit unverändertem Design) | 5.6 | `v2gb/V2gb_Auswertung.md` |
 | `v2h/` | kritische tanh am Punkt nach Hayou et al. (2019) | 5.6 | `v2h/V2h_Auswertung.md` |
 | `c7/` | unabhängige Wiederholung von V2a2 (BPreCap, SELU, TAT) mit PyTorch/CUDA auf einer RTX 4070 | 4.6, 5.2 | `c7/C7_Auswertung.md` |
+| `v2b/` | nach v0.4: BPreCap gegen ReLU6, ReLU und GELU in ResNet-18 mit BatchNorm und Residuen, PyTorch auf einer RTX 4070, 8 Seeds | nicht im Preprint (Hinweis im README seit v0.4.1) | `v2b/V2B_Auswertung.md` |
 
 `v2a_entwurf/`, `v2c_entwurf/` und `v2d_entwurf/` enthalten nur die Pilot-Dateien, die in den Hash-Listen der Studien stehen.
 
@@ -36,6 +39,18 @@ Zehn präregistrierte Studien zum Preprint v0.4 ([`paper/PreCap_paper_v0.4.pdf`]
 - **C7, Abstände je Seed:** `c7/analysis/je_seed_cuda_minus_mlx.txt` wurde getrennt aus denselben CSV-Dateien berechnet (beschreibend, ohne Test), weil das eingefrorene Skript diese Sekundärgröße nicht ausgibt.
 - **V2m, Konstanten:** `v2m/kL2B_d50_rho04.json` enthält die neu gelösten Konstanten für ρ = 0,4. Der Löser (`math/p4_bounded_depth.py`, von `v2m_konstanten.py` importiert) steht in der Hash-Liste, ist aber nicht enthalten. Ohne ihn meldet die Hash-Prüfung diese eine Zeile als fehlend. Für den Lauf selbst (`v2m_run.py`) wird er nicht gebraucht; die Konstanten prüft der Selbsttest (E f = 0, E f² = 1, χ1 = 1,04).
 - **V2m, Messdaten:** `v2m/mess/*.json` sind enthalten. Die Gewichte der neun Netze und die Fehlerfelder (`mess/*_delta.npz`, zusammen etwa 32 MB) sind nicht enthalten.
+
+## Rohdaten seit v0.4.1
+
+In v0.4 fehlten alle Tabellen in `workers/` und `tune/workers/`, obwohl sie oben als enthalten genannt waren. Eine Regel in `.gitignore` hatte sie ausgeschlossen. Seit v0.4.1 sind sie da: 18 Dateien der v0.4-Studien und 2 von V2b, Prüfsummen in `workers_sha256.txt` (prüfen mit `(cd code/v04 && shasum -a 256 -c workers_sha256.txt)`). Die eingefrorenen Analyseskripte erzeugen daraus die schon in v0.4 enthaltenen Ergebnisdateien unter `analysis/` bytegleich, bei V2f zusammen mit `v2e_kal/`. Die eingefrorenen Hash-Listen nennen 5 der Tabellen (`workers/w0.csv` von V2a2, V2c, V2d, V2gb und V2k), diese Zeilen stimmen jetzt. Mitgekommen sind auch die künstlichen Testdaten der Auswertungstests (`meta/analysetest/`).
+
+## Hinweise zu V2b
+
+- **Hash-Datei:** `v2b/meta/frozen_sha256.txt` wurde unter Windows geschrieben (Zeilenenden CRLF). Prüfen mit `(cd code/v04/v2b && tr -d '\r' < meta/frozen_sha256.txt | shasum -a 256 -c -)`.
+- **Kopfzeilen:** Präregistrierung und Skripte nennen sich „privat“ und sprechen vom PC des Autors. Das war der Stand vor der Veröffentlichung. Die Dateien bleiben unverändert, damit die Hashes stimmen.
+- **Daten:** Neben CIFAR-10 nutzt V2b CIFAR-10.1 v6 ([Recht et al.](https://github.com/modestyachts/CIFAR-10.1)) und CIFAR-10-C ([Hendrycks und Dietterich, Zenodo 2535967](https://zenodo.org/records/2535967)). Die Daten sind nicht enthalten, `v2b/data_sha256.json` nennt ihre Prüfsummen. Aufbau unter `PRECAP_DATA`: `cifar10/cifar-10-batches-bin/`, `cifar10_1/`, `cifar10_c/CIFAR-10-C/`.
+- **S6:** Die eingefrorene Auswertung gibt für den 4-Bit-Preis p = 0,398 aus (Normalnäherung wegen eines Seeds mit Δ = 0). Exakt sind es 0,48, siehe Nachtrag im Bericht. Das Urteil bleibt.
+- **Nicht enthalten:** Anleitung und Paketskript für den PC, Überwachungsskripte, Rauchtest-Ordner und ein Probelauf vor dem eigentlichen Start (`*_testlauf`). Die Hash-Liste des Probelaufs ist gleich der endgültigen.
 
 ## Nicht enthalten
 

@@ -23,3 +23,13 @@ Nur die Berichte `*_Auswertung.md` sind redigiert. Eingefrorene Dateien (Präreg
 - v2m/V2m_Auswertung.md (24.11.): lokaler Pfad im Befehl ersetzt
 - v2m/V2m_Auswertung.md (24.11.): Satz entfernt (Verweis auf unveröffentlichte MLP-Studien)
 - v2m/V2m_Auswertung.md (24.11.): Verweis auf eine private Entwurfsdatei entfernt
+- v2b/V2B_Auswertung.md (22.12.): „privat“ in der Kopfzeile entfernt, Angabe zum PC gekürzt
+- v2b/V2B_Auswertung.md (22.12.): Abholung der Rohdaten und lokale Pfade im Befehl ersetzt
+- v2b/V2B_Auswertung.md (22.12.): Satz entfernt (Verweis auf eine unveröffentlichte Studie); die beiden Sätze daneben zu ResNet und einer einseitigen Form neu formuliert
+- v2b/V2B_Auswertung.md (22.12.): Abschnitt zu einem unveröffentlichten Kerneltest entfernt, Satz zur Laufzeit angepasst
+- v2b/V2B_Auswertung.md (22.12.): „Nächster Schritt“ auf den veröffentlichten Stand gekürzt
+- v2b/V2B_Auswertung.md (22.12.): Nachtrag zum exakten p-Wert von S6 ergänzt (0,48 statt 0,398, Urteil unverändert)
+- v2b/V2B_Auswertung.md (22.12.): Ausreißer von ReLU und GELU als Median und größter Wert angegeben (vorher „bis 26,9“ und „bis 27,0“, das waren Mediane über Seeds)
+- v2b/V2B_Auswertung.md (22.12.): Nachträge aus der Nachprüfung ergänzt: Preis gegen ReLU, Trainingsverlust je Lernrate, Vermutung zur Abkürzung im ResNet, Rauchtests, scipy-Version; „Nächster Schritt“ zu GELU genauer
+
+**Korrektur 22.12.2026:** Die Einträge „Verweis auf unveröffentlichte MLP-Studien“ bei V2a2, V2c, V2d, V2e, V2f, V2gb, V2h, V2k, C7 und V2m betrafen jeweils einen Satz zu Q1 und Q1b. Diese Studien sind seit v0.2 veröffentlicht (`code/v02/`). Die Begründung „unveröffentlicht“ war dort falsch. Die Sätze ordneten das jeweilige Ergebnis gegenüber Q1 und Q1b ein (etwa „nicht berührt“ oder „werden hier nicht herangezogen“).

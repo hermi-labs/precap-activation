@@ -1,0 +1,10 @@
+a BPreCap besser bei 4 Bit -1.731 True
+b 1 von 40 ohne Effekt "besser"
+c ['relu6_s42912'] 90.0
+d ReLU6 besser bei 4 Bit
+e False False
+f ReLU6 besser in fp32 True | ReLU6 besser auf CIFAR-10-C bei 4 Bit | BPreCap kleinerer 4-Bit-Preis | BPreCap besser als ReLU bei 4 Bit
+g kein Unterschied gezeigt kein Unterschied gezeigt
+ANALYSETEST OK
+
+--- stderr ---
